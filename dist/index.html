@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8ff">
+    <meta name="description" content="Planeje roteiros, acompanhe gastos e organize reservas em um só lugar com o TripMind.">
+    <title>TripMind — Planeje a próxima viagem</title>
+    <link rel="icon" type="image/png" href="./assets/tripmind.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./preview.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress" data-progress aria-hidden="true"></div>
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="TripMind, início">
+          <img src="./assets/tripmind.png" alt="" width="40" height="40">
+          <span>Trip<span>Mind</span></span>
+        </a>
+        <nav aria-label="Navegação principal">
+          <a href="#recursos">Recursos</a>
+          <a href="#como-funciona">Como funciona</a>
+        </nav>
+        <a class="button button-outline header-action" href="#app">Ver o app</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero-shell" aria-labelledby="hero-title">
+        <div class="hero container">
+          <div class="hero-copy" data-reveal>
+            <p class="eyebrow"><span aria-hidden="true"></span> Planejador de viagens</p>
+            <h1 id="hero-title">Menos abas.<br><em>Mais viagem.</em></h1>
+            <p class="hero-description">Do primeiro destino ao último gasto, organize o roteiro, o orçamento e as reservas no TripMind.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#app">Explorar o app</a>
+              <a class="text-link" href="#recursos">Conhecer os recursos</a>
+            </div>
+          </div>
+
+          <figure class="preview" id="app" data-reveal>
+            <div class="preview-stage" data-stage>
+              <span class="preview-orbit" aria-hidden="true"></span>
+              <div class="destination-print" aria-hidden="true">
+                <img src="./assets/paisagem-rio.webp" alt="" width="1536" height="1024">
+                <p>Rio de Janeiro <span>Brasil</span></p>
+              </div>
+              <div class="phone">
+                <div class="phone-display">
+                  <img id="preview-screen" class="phone-screen" src="./assets/app-inicio.png" alt="Tela inicial do TripMind com o botão Criar roteiro e cartões das próximas viagens." width="390" height="664" fetchpriority="high">
+                </div>
+              </div>
+              <div class="preview-mark" aria-hidden="true">
+                <img src="./assets/tripmind.png" alt="" width="82" height="82">
+              </div>
+              <div class="preview-detail" id="preview-detail" aria-hidden="true">
+                <span class="preview-detail-icon"></span>
+                <div>
+                  <small id="preview-detail-label">Próxima viagem</small>
+                  <strong id="preview-detail-value">Rio de Janeiro</strong>
+                </div>
+              </div>
+              <div class="preview-options" role="group" aria-label="Telas do TripMind" data-switcher hidden>
+                <button type="button" aria-pressed="true" aria-controls="preview-screen" data-preview="inicio">Início</button>
+                <button type="button" aria-pressed="false" aria-controls="preview-screen" data-preview="roteiro">Roteiro</button>
+                <button type="button" aria-pressed="false" aria-controls="preview-screen" data-preview="orcamento">Orçamento</button>
+              </div>
+            </div>
+            <figcaption class="preview-controls">
+              <a id="preview-full" class="text-link" href="./assets/app-inicio.png" target="_blank" rel="noopener">Ampliar tela</a>
+              <span class="visually-hidden" id="preview-status" role="status"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="features" id="recursos" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <h2 id="features-title">O plano toma forma.</h2>
+            <p>Abra um roteiro de exemplo e experimente como o orçamento se ajusta às suas escolhas.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card route-card" data-reveal>
+              <div class="feature-copy">
+                <h3>Troque os planos. O roteiro acompanha.</h3>
+                <p>Organize os dias por horário e ajuste passeios, endereços e custos à medida que a viagem ganha forma.</p>
+              </div>
+              <div class="feature-illustration itinerary-example" aria-label="Exemplo de roteiro no Recife">
+                <div class="example-pills"><span>Dia 1</span><span>Recife Antigo</span></div>
+                <div class="example-itinerary">
+                  <span class="example-time">09:00</span>
+                  <span>Marco Zero<small>Passeio</small></span>
+                </div>
+                <div class="example-itinerary">
+                  <span class="example-time">14:00</span>
+                  <span>Museu do Recife<small>Visita cultural</small></span>
+                </div>
+                <a href="#app" class="text-link" data-jump-preview="roteiro">Ver tela do roteiro</a>
+              </div>
+            </article>
+            <article class="feature-card budget-card" data-reveal>
+              <div class="feature-copy">
+                <h3>Quanto ainda cabe na viagem?</h3>
+                <p>Use esta simulação para comparar um orçamento com os gastos de exemplo.</p>
+              </div>
+              <div class="budget-simulator" data-budget data-spent="825">
+                <div class="budget-totals">
+                  <div><small>Gastos do exemplo</small><strong>R$ 825</strong></div>
+                  <div><small>Saldo estimado</small><output id="budget-balance" for="budget-limit">R$ 1.175</output></div>
+                </div>
+                <div class="budget-usage" id="budget-usage" role="meter" aria-label="Percentual do orçamento utilizado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41"><span></span></div>
+                <div class="budget-input" data-budget-control hidden>
+                  <div><label for="budget-limit">Orçamento da viagem</label><output id="budget-amount" for="budget-limit">R$ 2.000</output></div>
+                  <input id="budget-limit" type="range" min="1000" max="6000" step="100" value="2000">
+                </div>
+              </div>
+            </article>
+            <article class="feature-card reservation-card" data-reveal>
+              <div class="feature-copy">
+                <h3>Saiba o que já está reservado.</h3>
+                <p>Centralize os dados de hospedagem e transporte e acompanhe o que está confirmado ou pendente.</p>
+              </div>
+              <div class="feature-illustration reservation-example" aria-label="Exemplo de status de reservas">
+                <div class="example-reservation"><span>Hospedagem</span><span>Confirmada</span></div>
+                <div class="example-reservation"><span>Transfer</span><span>Pendente</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section container" id="como-funciona" aria-labelledby="how-title">
+        <div class="how-panel">
+          <div class="how-lead" data-reveal>
+            <h2 id="how-title">Da ideia ao embarque.</h2>
+            <a class="button button-light" href="#app">Ver as telas do TripMind</a>
+          </div>
+          <div class="how-steps" data-reveal>
+            <div><h3>Defina a viagem</h3><p>Informe destino, datas, número de viajantes e orçamento.</p></div>
+            <div><h3>Organize os dias</h3><p>Distribua as atividades e faça os ajustes quando os planos mudarem.</p></div>
+            <div><h3>Confira o resumo</h3><p>Veja período, atividades, gastos e saldo em uma única tela.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#inicio" aria-label="TripMind, voltar ao início">
+          <img src="./assets/tripmind.png" alt="" width="34" height="34">
+          <span>Trip<span>Mind</span></span>
+        </a>
+        <a class="text-link" href="#inicio">Voltar ao início</a>
+      </div>
+    </footer>
+  </body>
+</html>
