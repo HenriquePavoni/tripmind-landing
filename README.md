@@ -4,25 +4,29 @@ Landing page estática para apresentar o TripMind. A prévia alterna entre Iníc
 
 ## Abrir localmente
 
-Abra `dist/index.html` no navegador. Os arquivos são servidos diretamente e a página funciona sem instalação de dependências.
+Abra `docs/index.html` no navegador. Os arquivos são servidos diretamente e a página funciona sem instalação de dependências.
 
 Para testar via HTTP, execute a partir desta pasta:
 
 ```sh
-python3 -m http.server 4174 --bind 127.0.0.1 --directory dist
+python3 -m http.server 4174 --bind 127.0.0.1 --directory docs
 ```
 
-Abra `http://localhost:4174`. O conteúdo fica em `dist/index.html`, os estilos em `dist/styles.css` e a troca de telas em `dist/preview.js`.
+Abra `http://localhost:4174`. O conteúdo fica em `docs/index.html`, os estilos em `docs/styles.css` e a troca de telas em `docs/preview.js`.
+
+## Publicar no GitHub Pages
+
+Em **Settings → Pages**, escolha **Deploy from a branch**, selecione `main` e `/docs` e salve. O Pages usa `docs/index.html` como página inicial.
 
 ## Imagens
 
-As capturas de início e roteiro e o ícone vieram do repositório do aplicativo. A captura de orçamento foi extraída da Figura 24 do TCC. A paisagem ilustrativa ao lado do celular foi criada com a geração de imagens integrada e salva em `dist/assets/paisagem-rio.webp`.
+As capturas de início e roteiro e o ícone vieram do repositório do aplicativo. A captura de orçamento foi extraída da Figura 24 do TCC. A paisagem ilustrativa ao lado do celular foi criada com a geração de imagens integrada e salva em `docs/assets/paisagem-rio.webp`.
 
 Prompt usado:
 
 > Use case: photorealistic-natural. Asset for the right-hand visual stage of the TripMind travel planning landing page. Create a premium editorial travel photograph, wide landscape 3:2. A realistic high viewpoint of Rio de Janeiro showing Sugarloaf Mountain and the curve of Botafogo Bay, calm teal-blue water, deep green headlands and tiny distant city buildings at peach-lilac morning light. Compose Sugarloaf and the clean skyline towards the RIGHT third, with lovely uninterrupted water and layered hills left for an overlaid phone. Natural atmospheric perspective and believable geography, shot like a polished travel magazine photograph. Saturated teal sea and muted violet shadows, rich natural color, no heavy filters. No text, no logo, no people in foreground, no device, no illustrations or borders.
 
-O fundo cartográfico do topo foi criado com a geração de imagens integrada e salvo em `dist/assets/fundo-cartografico.webp`. O CSS preserva a área clara sob o texto e reposiciona o relevo em telas menores.
+O fundo cartográfico do topo foi criado com a geração de imagens integrada e salvo em `docs/assets/fundo-cartografico.webp`. O CSS preserva a área clara sob o texto e reposiciona o relevo em telas menores.
 
 Prompt do fundo cartográfico:
 
